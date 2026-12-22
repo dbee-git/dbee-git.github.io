@@ -147,9 +147,9 @@ details.case .cols{margin-top:12px}
 <div class="metric"><b>Live</b><span>hosted demo you can try in a minute</span></div>
 </div>
 <details class="case"><summary>Case study — problem, approach, evidence</summary><div class="cols">
-<div><h3>The problem</h3><p class="small">Receipt extraction fails quietly — especially addresses. DOCWISE measured exactly where: DistilBERT scored only 3.12% F1 on complete addresses, and the project investigates why.</p></div>
+<div><h3>The problem</h3><p class="small">Receipt extraction fails quietly — a wrong total or date poisons downstream billing. DOCWISE extracts company, address, date and total with evidence for every field, so errors get caught before export.</p></div>
 <div><h3>How it works</h3><p class="small">Rules, linear and fine-tuned DistilBERT engines side by side, OCR for images/PDFs, evidence highlighting per field, and approval-gated export.</p></div>
-<div><h3>What it proves</h3><p class="small">Transformer fine-tuning plus error analysis — diagnosing a weakness with data instead of hiding it behind a headline score.</p></div>
+<div><h3>What it proves</h3><p class="small">Transformer fine-tuning that beats rules by +5.36 F1 points, with per-field evidence and human approval — company 84.41% and date 89.50% field F1 on 361 SROIE receipts.</p></div>
 </div></details>
 <p><a href="https://docwise-ai.onrender.com"><strong>Try the live demo ↗</strong></a> · <a href="https://github.com/dbee-git/DOCWISE-AI">Source on GitHub ↗</a></p>
 <p><span class="tag">PyTorch</span><span class="tag">DistilBERT</span><span class="tag">Hugging Face</span><span class="tag">Tesseract OCR</span><span class="tag">Docker</span></p>
@@ -243,7 +243,7 @@ draw();
 <div class="metric"><b>0.112</b><span>focused-model F1 vs 0.066 archived baseline (weak)</span></div>
 <div class="metric"><b>NO-GO</b><span>ORNL audit verdict — detector killed, shortcut found</span></div>
 <div class="metric"><b>98%</b><span>false alarms on normal windows in that audit</span></div>
-<div class="metric"><b>7+</b><span>automated tests, with CI</span></div>
+<div class="metric"><b>14</b><span>automated tests, with CI</span></div>
 </div>
 <details class="case"><summary>Case study — problem, approach, evidence</summary><div class="cols">
 <div><h3>The problem</h3><p class="small">HVAC faults hide in noisy air-handling-unit telemetry, and fault datasets are small, imbalanced and easy to leak — headline scores often measure shortcuts, not detection.</p></div>
