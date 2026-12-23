@@ -254,12 +254,26 @@ draw();
 <p><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">PyTorch</span><span class="tag">LSTM</span><span class="tag">Streamlit</span></p>
 </article>
 
-<div class="cols">
-<article class="project" style="margin:0"><span class="tag">Business intelligence</span><span class="tag">Analytics</span>
-<h3>Restaurant One Solution — BI &amp; Data Analytics</h3>
-<p class="small">KNIME ETL workflows for cleaning, validation and transformation, feeding Power BI dashboards for sales, inventory, cash management and business performance KPIs.</p>
-<p><span class="tag">KNIME</span><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Excel</span></p></article>
+<article class="project">
+<span class="tag">SQL</span><span class="tag">Data warehouse</span><span class="tag">Analytics engineering</span>
+<h3 style="font-size:28px">HIREWISE — Recruitment analytics warehouse</h3>
+<p>A SQL-first recruitment analytics warehouse: portable PostgreSQL/DuckDB schema with numbered migrations, constraints, indexes and mart views over seeded synthetic hiring data — 50k candidates, 5k jobs, 250k applications, labelled synthetic throughout.</p>
+<div class="evidence"><div class="eyebrow">Evidence panel — what the SQL answers</div>
+<p class="small" style="margin:8px 0 0">Ten analytics queries cover the hiring funnel, time-to-hire percentiles, monthly cohorts, source effectiveness, skill demand/supply gaps, candidate ranking per job, rolling application trends, repeat applicants, offer acceptance and Pareto concentration. On the synthetic seed, referrals hire at <strong>3.59%</strong> vs <strong>1.37%</strong> for job boards, with median time-to-hire of <strong>38–39 days</strong>.</p></div>
+<div class="metrics">
+<div class="metric"><b>250k</b><span>applications in seeded synthetic warehouse</span></div>
+<div class="metric"><b>10</b><span>analytics SQL files — funnel, cohorts, skill gap, Pareto</span></div>
+<div class="metric"><b>6</b><span>automated tests passing</span></div>
+<div class="metric"><b>50k</b><span>candidates across 5k jobs (synthetic)</span></div>
 </div>
+<details class="case"><summary>Case study — problem, approach, evidence</summary><div class="cols">
+<div><h3>The problem</h3><p class="small">Hiring data scattered across candidates, jobs, applications, interviews and offers can't answer basic questions — which source hires best, where the funnel leaks, which skills are scarce — without a modelled warehouse underneath.</p></div>
+<div><h3>How it works</h3><p class="small">Migrations 001–003 build the schema with primary/foreign keys, check constraints and indexes, then mart views for analysis. Portable SQL runs on PostgreSQL and DuckDB; a Streamlit dashboard reads the marts locally. Data is seeded synthetic at scale and labelled as such — no real candidate data.</p></div>
+<div><h3>What it proves</h3><p class="small">Analytics-engineering SQL: schema design, migrations, constraints, window functions (RANK, LAG, rolling windows), percentiles, cohorts and data-quality tests — the query patterns analytics interviews actually test.</p></div>
+</div></details>
+<p><a href="https://github.com/dbee-git/HIREWISE"><strong>Source on GitHub ↗</strong></a></p>
+<p><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">Streamlit</span></p>
+</article>
 </section>
 
 <section id="experience">
