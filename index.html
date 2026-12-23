@@ -238,12 +238,12 @@ draw();
 <h3 style="font-size:28px">RULWISE — Turbofan remaining-useful-life prognostics</h3>
 <p>Predicting how many cycles a turbofan engine has left before failure, from NASA C-MAPSS sensor telemetry. Five models compared under engine-grouped splits — the same engine never appears in both train and test — with the RUL cap of 125 cycles disclosed up front, and the limits stated plainly: this is simulated benchmark data, not a real fleet.</p>
 <div class="evidence"><div class="eyebrow">Evidence panel — evaluation protocol</div>
-<p class="small" style="margin:8px 0 0">Engine-grouped splits, RUL capped at <strong>125 cycles</strong>, identical protocol for every model. XGBoost leads on FD001 RMSE; the LSTM takes the best NASA score (<strong>267</strong>), which penalises late predictions harder than early ones — the ranking changes with the metric, and both are reported.</p></div>
+<p class="small" style="margin:8px 0 0">Engine-grouped splits, RUL capped at <strong>125 cycles</strong>, identical protocol for every model. XGBoost leads on FD001 RMSE (13.05±0.53 over 3 seeds, R² 0.894±0.009); the LSTM takes the best NASA score (<strong>267</strong>), which penalises late predictions harder than early ones — the ranking changes with the metric, and both are reported.</p></div>
 <div class="metrics">
-<div class="metric"><b>13.36</b><span>RMSE in cycles on FD001 (XGBoost)</span></div>
-<div class="metric"><b>0.889</b><span>R² on FD001 (XGBoost)</span></div>
+<div class="metric"><b>13.05±0.53</b><span>RMSE in cycles on FD001 (XGBoost, 3 seeds)</span></div>
+<div class="metric"><b>0.894±0.009</b><span>R² on FD001 (XGBoost, 3 seeds)</span></div>
 <div class="metric"><b>5</b><span>models compared — Ridge / XGBoost / 1D-CNN / LSTM / CNN-LSTM</span></div>
-<div class="metric"><b>8</b><span>automated tests passing</span></div>
+<div class="metric"><b>13</b><span>automated tests passing</span></div>
 </div>
 <details class="case"><summary>Case study — problem, approach, evidence</summary><div class="cols">
 <div><h3>The problem</h3><p class="small">Maintain an engine too early and you waste its remaining life; too late and it fails in service. Remaining-useful-life prediction turns sensor telemetry into that timing decision — but on a famous benchmark, careless row-wise splits leak the same engine into train and test and flatter every score.</p></div>
@@ -257,22 +257,22 @@ draw();
 <article class="project">
 <span class="tag">SQL</span><span class="tag">Data warehouse</span><span class="tag">Analytics engineering</span>
 <h3 style="font-size:28px">HIREWISE — Recruitment analytics warehouse</h3>
-<p>A SQL-first recruitment analytics warehouse: portable PostgreSQL/DuckDB schema with numbered migrations, constraints, indexes and mart views over seeded synthetic hiring data — 50k candidates, 5k jobs, 250k applications, labelled synthetic throughout.</p>
+<p>A SQL-first recruitment analytics warehouse: portable PostgreSQL/DuckDB schema with numbered migrations, constraints, indexes and mart views over seeded synthetic hiring data — 250k candidates, 25k jobs, 1.25M applications, labelled synthetic throughout.</p>
 <div class="evidence"><div class="eyebrow">Evidence panel — what the SQL answers</div>
 <p class="small" style="margin:8px 0 0">Ten analytics queries cover the hiring funnel, time-to-hire percentiles, monthly cohorts, source effectiveness, skill demand/supply gaps, candidate ranking per job, rolling application trends, repeat applicants, offer acceptance and Pareto concentration. On the synthetic seed, referrals hire at <strong>3.59%</strong> vs <strong>1.37%</strong> for job boards, with median time-to-hire of <strong>38–39 days</strong>.</p></div>
 <div class="metrics">
-<div class="metric"><b>250k</b><span>applications in seeded synthetic warehouse</span></div>
+<div class="metric"><b>1.25M</b><span>applications in seeded synthetic warehouse</span></div>
 <div class="metric"><b>10</b><span>analytics SQL files — funnel, cohorts, skill gap, Pareto</span></div>
-<div class="metric"><b>6</b><span>automated tests passing</span></div>
-<div class="metric"><b>50k</b><span>candidates across 5k jobs (synthetic)</span></div>
+<div class="metric"><b>11</b><span>automated tests passing</span></div>
+<div class="metric"><b>250k</b><span>candidates across 25k jobs (synthetic)</span></div>
 </div>
 <details class="case"><summary>Case study — problem, approach, evidence</summary><div class="cols">
 <div><h3>The problem</h3><p class="small">Hiring data scattered across candidates, jobs, applications, interviews and offers can't answer basic questions — which source hires best, where the funnel leaks, which skills are scarce — without a modelled warehouse underneath.</p></div>
-<div><h3>How it works</h3><p class="small">Migrations 001–003 build the schema with primary/foreign keys, check constraints and indexes, then mart views for analysis. Portable SQL runs on PostgreSQL and DuckDB; a Streamlit dashboard reads the marts locally. Data is seeded synthetic at scale and labelled as such — no real candidate data.</p></div>
+<div><h3>How it works</h3><p class="small">Migrations 001–003 build the schema with primary/foreign keys, check constraints and indexes, then mart views for analysis. Portable SQL runs on PostgreSQL and DuckDB, with a PostgreSQL deployment path and a FastAPI API layer; a Streamlit dashboard reads the marts. Data is seeded synthetic at scale and labelled as such — no real candidate data.</p></div>
 <div><h3>What it proves</h3><p class="small">Analytics-engineering SQL: schema design, migrations, constraints, window functions (RANK, LAG, rolling windows), percentiles, cohorts and data-quality tests — the query patterns analytics interviews actually test.</p></div>
 </div></details>
 <p><a href="https://github.com/dbee-git/HIREWISE"><strong>Source on GitHub ↗</strong></a></p>
-<p><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">Streamlit</span></p>
+<p><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span></p>
 </article>
 </section>
 
