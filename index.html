@@ -234,24 +234,24 @@ draw();
 </article>
 
 <article class="project">
-<span class="tag">ML</span><span class="tag">Time series</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span>
-<h3 style="font-size:28px">BUILDWISE AI — HVAC fault screening, audited honestly</h3>
-<p>AHU telemetry fault-screening research prototype: boosted trees vs a temporal CNN on CSIRO AHU9/AHU10 data, leakage-aware evaluation, Streamlit dashboard + FastAPI endpoint, and abstention on out-of-scope inputs.</p>
-<div class="evidence"><div class="eyebrow">Evidence panel — no fake screenshot</div>
-<p class="small" style="margin:8px 0 0">Focused model F1 <strong>0.112</strong> vs 0.066 archived baseline — weak, and stated as weak. A later ORNL room-held-out audit returned <strong>NO-GO</strong>: 98% false alarms on normal windows exposed a missingness shortcut, so the detector was killed rather than shipped.</p></div>
+<span class="tag">ML</span><span class="tag">Time series</span><span class="tag">Prognostics</span><span class="tag">Deep learning</span>
+<h3 style="font-size:28px">RULWISE — Turbofan remaining-useful-life prognostics</h3>
+<p>Predicting how many cycles a turbofan engine has left before failure, from NASA C-MAPSS sensor telemetry. Five models compared under engine-grouped splits — the same engine never appears in both train and test — with the RUL cap of 125 cycles disclosed up front, and the limits stated plainly: this is simulated benchmark data, not a real fleet.</p>
+<div class="evidence"><div class="eyebrow">Evidence panel — evaluation protocol</div>
+<p class="small" style="margin:8px 0 0">Engine-grouped splits, RUL capped at <strong>125 cycles</strong>, identical protocol for every model. XGBoost leads on FD001 RMSE; the LSTM takes the best NASA score (<strong>267</strong>), which penalises late predictions harder than early ones — the ranking changes with the metric, and both are reported.</p></div>
 <div class="metrics">
-<div class="metric"><b>0.112</b><span>focused-model F1 vs 0.066 archived baseline (weak)</span></div>
-<div class="metric"><b>NO-GO</b><span>ORNL audit verdict — detector killed, shortcut found</span></div>
-<div class="metric"><b>98%</b><span>false alarms on normal windows in that audit</span></div>
-<div class="metric"><b>14</b><span>automated tests, with CI</span></div>
+<div class="metric"><b>13.36</b><span>RMSE in cycles on FD001 (XGBoost)</span></div>
+<div class="metric"><b>0.889</b><span>R² on FD001 (XGBoost)</span></div>
+<div class="metric"><b>5</b><span>models compared — Ridge / XGBoost / 1D-CNN / LSTM / CNN-LSTM</span></div>
+<div class="metric"><b>8</b><span>automated tests passing</span></div>
 </div>
 <details class="case"><summary>Case study — problem, approach, evidence</summary><div class="cols">
-<div><h3>The problem</h3><p class="small">HVAC faults hide in noisy air-handling-unit telemetry, and fault datasets are small, imbalanced and easy to leak — headline scores often measure shortcuts, not detection.</p></div>
-<div><h3>How it works</h3><p class="small">Boosted-tree screening compared against a temporal CNN, leakage-aware splits, a model card and evaluation protocol, served via Streamlit + FastAPI with out-of-scope abstention.</p></div>
-<div><h3>What it proves</h3><p class="small">Evaluation judgment: when the ORNL audit showed the model alarming on 98% of normal windows and a missingness-only model matching it, the right call was NO-GO — documented, not buried.</p></div>
+<div><h3>The problem</h3><p class="small">Maintain an engine too early and you waste its remaining life; too late and it fails in service. Remaining-useful-life prediction turns sensor telemetry into that timing decision — but on a famous benchmark, careless row-wise splits leak the same engine into train and test and flatter every score.</p></div>
+<div><h3>How it works</h3><p class="small">NASA C-MAPSS telemetry with RUL capped at 125 cycles, engine-grouped splits, and five models under one protocol: Ridge, XGBoost, 1D-CNN, LSTM and CNN-LSTM. The LSTM earned the best NASA score (267) on FD001, and the FD002 robustness check held up best with CNN-LSTM at RMSE 18.17, R² 0.821. A Streamlit dashboard runs locally for inspecting predictions per engine.</p></div>
+<div><h3>What it proves</h3><p class="small">Leakage-aware time-series ML: grouped evaluation, a disclosed label cap, and model selection across two metrics that disagree — RMSE favours XGBoost, the asymmetric NASA score favours the LSTM. Honest limit: C-MAPSS is simulated benchmark data, so this proves method and evaluation judgment, not readiness for a real fleet.</p></div>
 </div></details>
-<p><a href="https://github.com/dbee-git/BUILDWISE-AI"><strong>Source on GitHub ↗</strong></a></p>
-<p><span class="tag">Scikit-learn</span><span class="tag">TensorFlow/Keras</span><span class="tag">Streamlit</span><span class="tag">FastAPI</span></p>
+<p><a href="https://github.com/dbee-git/RULWISE"><strong>Source on GitHub ↗</strong></a></p>
+<p><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">PyTorch</span><span class="tag">LSTM</span><span class="tag">Streamlit</span></p>
 </article>
 
 <div class="cols">
@@ -305,7 +305,7 @@ draw();
 <div class="eyebrow">03 · Skills</div><h2>What I build with</h2>
 <div class="skills">
 <div class="skill"><h3>AI / GenAI</h3><p class="small">Generative AI · LLMs · RAG · NLP · Transformers · NER · Prompt &amp; evaluation design</p></div>
-<div class="skill"><h3>Machine Learning</h3><p class="small">PyTorch · Scikit-learn · TensorFlow/Keras · Hugging Face · FAISS · Model evaluation</p></div>
+<div class="skill"><h3>Machine Learning</h3><p class="small">PyTorch · XGBoost · Scikit-learn · Hugging Face · FAISS · Model evaluation</p></div>
 <div class="skill"><h3>Data</h3><p class="small">Python · SQL · Pandas · NumPy · SQLite · Power BI · KNIME · Excel · ETL · Data visualisation</p></div>
 <div class="skill"><h3>Engineering</h3><p class="small">FastAPI · Streamlit · Git &amp; GitHub · Docker · FFmpeg · Automated testing · CI · Workflow automation</p></div>
 </div>
